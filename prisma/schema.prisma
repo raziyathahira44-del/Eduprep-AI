@@ -1,0 +1,115 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         String    @default("STUDENT") // STUDENT or ADMIN
+  class        String?   @default("Class 10")
+  board        String?   @default("CBSE")
+  createdAt    DateTime  @default(now())
+
+  attempts     Attempt[]
+}
+
+model Subject {
+  id        String    @id @default(uuid())
+  name      String
+  class     String
+  board     String    @default("CBSE")
+  chapters  Chapter[]
+  tests     Test[]
+}
+
+model Chapter {
+  id        String    @id @default(uuid())
+  name      String
+  subjectId String
+  subject   Subject   @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  topics    Topic[]
+}
+
+model Topic {
+  id        String     @id @default(uuid())
+  name      String
+  chapterId String
+  chapter   Chapter    @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  questions Question[]
+  tests     Test[]
+}
+
+model Question {
+  id            String         @id @default(uuid())
+  questionText  String
+  optionA       String
+  optionB       String
+  optionC       String
+  optionD       String
+  correctAnswer Int            // 0: optionA, 1: optionB, 2: optionC, 3: optionD
+  explanation   String
+  difficulty    String         @default("Medium") // Easy, Medium, Hard
+  topicId       String
+  topic         Topic          @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  source        String         @default("AI") // AI or MANUAL
+  status        String         @default("PENDING") // PENDING, APPROVED, REJECTED
+  createdAt     DateTime       @default(now())
+
+  testQuestions TestQuestion[]
+  answers       AttemptAnswer[]
+}
+
+model Test {
+  id             String         @id @default(uuid())
+  title          String
+  subjectId      String
+  subject        Subject        @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  topicId        String
+  topic          Topic          @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  totalQuestions Int
+  duration       Int            // Duration in minutes
+  createdAt      DateTime       @default(now())
+
+  testQuestions  TestQuestion[]
+  attempts       Attempt[]
+}
+
+model TestQuestion {
+  id         String   @id @default(uuid())
+  testId     String
+  test       Test     @relation(fields: [testId], references: [id], onDelete: Cascade)
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+}
+
+model Attempt {
+  id             String          @id @default(uuid())
+  userId         String
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  testId         String
+  test           Test            @relation(fields: [testId], references: [id], onDelete: Cascade)
+  score          Float           // Percentage (e.g. 80.0)
+  correctAnswers Int
+  totalQuestions Int
+  timeTaken      Int             // Time taken in seconds
+  createdAt      DateTime        @default(now())
+
+  answers        AttemptAnswer[]
+}
+
+model AttemptAnswer {
+  id             String   @id @default(uuid())
+  attemptId      String
+  attempt        Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  questionId     String
+  question       Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selectedAnswer Int
+  isCorrect      Boolean
+}
