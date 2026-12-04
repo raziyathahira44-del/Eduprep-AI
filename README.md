@@ -1,7 +1,7 @@
 # EduPrep AI
 
 > **AI-Powered Personalized Student Preparation Platform**  
-> *A Complete College Capstone Mini-Project built with Next.js, TypeScript, Tailwind CSS, Prisma ORM, Recharts, and Groq API.*
+> *A full-stack AI exam-preparation platform built with Next.js, TypeScript, Tailwind CSS, Prisma ORM, Recharts, and Groq API.*
 
 ---
 
@@ -21,7 +21,7 @@ School students (Class 10 CBSE / State Boards) and competitive exam aspirants of
 ## 🎯 Objectives
 
 - **Automated AI Content Generation**: Leverage the Groq API (`llama-3.3-70b-versatile`) with server-side prompt engineering to dynamically generate multiple-choice questions matching Indian curriculum standards.
-- **Strict Data Validation & Resilience**: Validate AI responses using Zod schemas. If the AI service fails or no API key is provided, seamlessly fallback to pre-seeded sample questions so tests and viva demonstrations never break.
+- **Strict Data Validation & Resilience**: Validate AI responses using Zod schemas. If the AI service fails or no API key is provided, seamlessly fallback to pre-seeded sample questions so practice sessions and demos never break.
 - **Human-in-the-Loop Quality Control**: Provide an Admin Panel where administrators can audit, approve, or reject AI-generated questions (`PENDING` → `APPROVED`/`REJECTED`) before adding them to the permanent question bank.
 - **Real-Time Exam Engine**: Implement practice mode and timed mock test mode with a live countdown timer and automatic test submission.
 - **Rule-Based Recommendation System**: Compute per-topic accuracy thresholds (<60% Weak, 60-80% Moderate, >80% Strong) and deliver personalized study advice.
@@ -137,3 +137,6 @@ The following advanced capabilities are documented for future platform iteration
 - **RAG-based AI Tutor / Chatbot**: Interactive conversational study assistant for step-by-step doubt resolution.
 - **Mobile Application**: Native mobile experience using React Native / Flutter.
 - **Gamification**: Leaderboards, daily practice streaks, and achievement badges.
+
+## 📄 License
+MIT — see [LICENSE](LICENSE).
