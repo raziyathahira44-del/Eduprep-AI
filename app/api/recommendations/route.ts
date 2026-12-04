@@ -1,19 +1,11 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
+import { buildRecommendations } from '@/lib/recommendations';
 
 export const dynamic = 'force-dynamic';
 
-export interface TopicRecommendation {
-  topicId: string;
-  topicName: string;
-  subjectName: string;
-  chapterName: string;
-  accuracy: number;
-  status: 'WEAK' | 'MODERATE' | 'STRONG';
-  recommendationText: string;
-  suggestedAction: string;
-}
+export type { TopicRecommendation } from '@/lib/recommendations';
 
 export async function GET() {
   try {
@@ -75,41 +67,8 @@ export async function GET() {
       topicData[top.id].scores.push(att.score);
     });
 
-    const recommendations: TopicRecommendation[] = Object.values(topicData).map((item) => {
-      const avgScore = Math.round(item.scores.reduce((a, b) => a + b, 0) / item.scores.length);
-
-      let status: 'WEAK' | 'MODERATE' | 'STRONG' = 'MODERATE';
-      let recommendationText = '';
-      let suggestedAction = '';
-
-      if (avgScore < 60) {
-        status = 'WEAK';
-        recommendationText = `Your accuracy in ${item.topicName} is ${avgScore}%. Revise the fundamental concepts in ${item.chapterName} and attempt 5 easy questions before attempting timed mock tests.`;
-        suggestedAction = `Practice ${item.topicName} (Easy)`;
-      } else if (avgScore <= 80) {
-        status = 'MODERATE';
-        recommendationText = `You have a moderate understanding of ${item.topicName} (${avgScore}% accuracy). Practice medium-level numericals and conceptual problems to boost your mastery.`;
-        suggestedAction = `Practice ${item.topicName} (Medium)`;
-      } else {
-        status = 'STRONG';
-        recommendationText = `Excellent performance in ${item.topicName} with ${avgScore}% accuracy! Try advanced questions or challenge yourself on another topic.`;
-        suggestedAction = `Take Advanced Test on ${item.topicName}`;
-      }
-
-      return {
-        topicId: item.topicId,
-        topicName: item.topicName,
-        subjectName: item.subjectName,
-        chapterName: item.chapterName,
-        accuracy: avgScore,
-        status,
-        recommendationText,
-        suggestedAction,
-      };
-    });
-
-    // Sort: WEAK topics first, then MODERATE, then STRONG
-    recommendations.sort((a, b) => a.accuracy - b.accuracy);
+    // Weak topics first (lowest accuracy). Thresholds live in lib/recommendations.ts.
+    const recommendations = buildRecommendations(Object.values(topicData));
 
     const weakTopics = recommendations.filter((r) => r.status === 'WEAK');
 
