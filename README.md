@@ -1,5 +1,7 @@
 # EduPrep AI
 
+[![tests](https://github.com/raziyathahira44-del/Eduprep-AI/actions/workflows/tests.yml/badge.svg)](https://github.com/raziyathahira44-del/Eduprep-AI/actions/workflows/tests.yml)
+
 > **AI-Powered Personalized Student Preparation Platform**  
 > *A full-stack AI exam-preparation platform built with Next.js, TypeScript, Tailwind CSS, Prisma ORM, Recharts, and Groq API.*
 
@@ -119,6 +121,12 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
+
+## 🧪 Tests
+Unit tests cover the rule-based recommendation engine (accuracy thresholds, averaging, weakest-first ordering) and the Zod schemas that validate AI-generated questions and user input. They use Node's built-in test runner, need no database or API key, and run on every push via GitHub Actions.
+```bash
+npm test
+```
 
 ## 🔑 Local Demo Login Credentials (development only)
 
