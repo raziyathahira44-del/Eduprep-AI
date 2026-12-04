@@ -3,9 +3,12 @@ import { SignJWT, jwtVerify } from 'jose';
 import { cookies } from 'next/headers';
 import { db } from './db';
 
-const JWT_SECRET = new TextEncoder().encode(
-  process.env.AUTH_SECRET || 'eduprep-secret-key-capstone-2026-secure-jwt'
-);
+const authSecret = process.env.AUTH_SECRET;
+if (!authSecret && process.env.NODE_ENV === 'production') {
+  throw new Error('AUTH_SECRET must be set in production.');
+}
+// The development fallback is only for local demos; production refuses to start without AUTH_SECRET.
+const JWT_SECRET = new TextEncoder().encode(authSecret || 'dev-only-insecure-secret-change-me');
 
 export const COOKIE_NAME = 'eduprep_session';
 
