@@ -119,7 +119,7 @@ export default function Sidebar({ role = 'STUDENT' }: SidebarProps) {
       <div className="p-3 bg-slate-800/50 rounded-xl border border-slate-800 text-xs text-slate-400 space-y-1">
         <div className="flex items-center gap-1.5 font-semibold text-sky-400">
           <BookCheck className="w-4 h-4" />
-          <span>Capstone Goal</span>
+          <span>Learning Flow</span>
         </div>
         <p>AI Practice → Timed Tests → Analytics → Recommendations.</p>
       </div>

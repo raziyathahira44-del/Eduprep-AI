@@ -66,11 +66,11 @@ export default async function LandingPage() {
             )}
           </div>
 
-          {/* Quick Demo Credentials Box for Viva */}
+          {/* Quick Demo Credentials Box */}
           <div className="max-w-xl mx-auto bg-slate-900/80 border border-slate-800 rounded-2xl p-5 text-left shadow-2xl backdrop-blur-sm">
             <div className="flex items-center gap-2 mb-3 text-sky-400 font-bold text-xs uppercase tracking-wider">
               <GraduationCap className="w-4 h-4" />
-              <span>Capstone Viva Demonstration Shortcuts</span>
+              <span>Demo Accounts</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
@@ -133,7 +133,7 @@ export default async function LandingPage() {
         {/* Demonstration Flow Banner */}
         <section className="py-12 bg-slate-900/50 border-y border-slate-900 px-4">
           <div className="max-w-5xl mx-auto text-center">
-            <p className="text-xs font-bold text-sky-400 uppercase tracking-widest mb-3">Capstone Demonstration Workflow</p>
+            <p className="text-xs font-bold text-sky-400 uppercase tracking-widest mb-3">How It Works</p>
             <div className="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-semibold text-slate-300">
               <span className="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700">1. Select Topic</span>
               <span>→</span>
@@ -152,7 +152,7 @@ export default async function LandingPage() {
       {/* Footer */}
       <footer className="bg-slate-950 border-t border-slate-900 py-8 text-center text-xs text-slate-500">
         <div className="max-w-7xl mx-auto px-4">
-          <p>© 2026 EduPrep AI — College Capstone Mini-Project. Built with Next.js, Prisma, Zod & Groq API.</p>
+          <p>© 2026 EduPrep AI. Built with Next.js, Prisma, Zod & Groq API.</p>
         </div>
       </footer>
     </div>

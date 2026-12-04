@@ -45,7 +45,7 @@ export default function Navbar({ user }: NavbarProps) {
                 EduPrep AI
               </span>
               <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">
-                Capstone
+                Beta
               </span>
             </div>
             <p className="text-xs text-slate-400 font-medium">Smart AI Exam Prep</p>

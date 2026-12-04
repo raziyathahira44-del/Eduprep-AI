@@ -62,13 +62,13 @@ export default function LoginPage() {
               <LogIn className="w-6 h-6" />
             </div>
             <h1 className="text-2xl font-bold text-white">Welcome Back</h1>
-            <p className="text-xs text-slate-400">Sign in to your EduPrep AI capstone account</p>
+            <p className="text-xs text-slate-400">Sign in to your EduPrep AI account</p>
           </div>
 
           {/* Quick Demo Autofill Buttons */}
           <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
             <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider text-center">
-              Quick Viva Demo Logins
+              Quick Demo Logins
             </p>
             <div className="grid grid-cols-2 gap-2">
               <button
